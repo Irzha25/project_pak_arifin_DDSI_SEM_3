@@ -1,0 +1,128 @@
+/* Latar bergerak per peran. Semua animasi hanya memakai transform/opacity.
+   [data-still="true"] mematikan gerak (prefers-reduced-motion / perangkat lemah). */
+
+.rb-scene { position: absolute; inset: 0; overflow: hidden; color: var(--leaf); }
+.rb-scene[data-still="true"] *, .rb-scene[data-still="true"] *::before, .rb-scene[data-still="true"] *::after { animation: none !important; }
+.rb-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ───────── WARGA · Kebun Tabungan ───────── */
+.rb-warga-glow {
+  background:
+    radial-gradient(ellipse 55% 45% at 92% -4%, color-mix(in srgb, var(--amber) 30%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, color-mix(in srgb, var(--lime) 34%, transparent), transparent 72%);
+}
+.rb-sun {
+  position: absolute; right: -170px; top: -170px; width: 520px; aspect-ratio: 1; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--amber) 26%, transparent) 0 6deg, transparent 6deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%); mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+  animation: rb-spin-slow 80s linear infinite;
+}
+.rb-sun::after {
+  content: ""; position: absolute; inset: 31%; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--amber) 70%, #fff) 0 45%, color-mix(in srgb, var(--amber) 35%, transparent) 70%, transparent 72%);
+  animation: rb-breathe 6s ease-in-out infinite;
+}
+.rb-coin {
+  position: absolute; bottom: -70px; left: var(--x); width: var(--s); height: var(--s);
+  animation: rb-rise var(--d) linear var(--delay) infinite backwards; will-change: transform;
+}
+.rb-coin > i {
+  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fde68a, var(--amber) 62%, #b45309);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, #fff 45%, transparent), 0 4px 10px color-mix(in srgb, var(--amber) 35%, transparent);
+  animation: rb-flip 3.4s ease-in-out var(--delay) infinite;
+}
+.rb-coin > i svg { width: 52%; height: 52%; color: #7c4a03; }
+.rb-leaf {
+  position: absolute; top: -40px; left: var(--x); width: var(--s); height: var(--s); color: var(--leaf);
+  animation: rb-fall var(--d) linear var(--delay) infinite backwards;
+}
+.rb-leaf svg { width: 100%; height: 100%; animation: rb-tumble 5s ease-in-out var(--delay) infinite; }
+.rb-hill { position: absolute; left: 0; bottom: 0; width: 100%; height: 26vh; min-height: 150px; }
+.rb-sprout { position: absolute; bottom: 0; left: var(--x); width: var(--w); transform-origin: 50% 100%; animation: rb-grow 7s ease-in-out var(--delay) infinite alternate; }
+.rb-sprout svg { width: 100%; display: block; transform-origin: 50% 100%; animation: rb-sway 4.5s ease-in-out var(--delay) infinite alternate; }
+
+/* ───────── PETUGAS · Rute Lapangan ───────── */
+.rb-petugas-glow {
+  background:
+    radial-gradient(ellipse 55% 45% at 0% 100%, color-mix(in srgb, var(--amber) 28%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, color-mix(in srgb, var(--leaf) 20%, transparent), transparent 72%);
+}
+.rb-mapgrid { animation: rb-drift 16s linear infinite; }
+.rb-road-dash { animation: rb-lane 1.1s linear infinite; }
+.rb-ripple { transform-box: fill-box; transform-origin: center; animation: rb-ping 2.8s ease-out var(--delay) infinite; }
+.rb-pin { transform-box: fill-box; transform-origin: 50% 100%; animation: rb-hop 2.8s ease-in-out var(--delay) infinite; }
+.rb-streak {
+  position: absolute; left: 0; top: var(--y); height: 2px; width: var(--w); border-radius: 2px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--amber) 70%, transparent), transparent);
+  animation: rb-streak var(--d) linear var(--delay) infinite backwards;
+}
+.rb-needle { transform-box: view-box; transform-origin: 100px 100px; animation: rb-needle 3.2s cubic-bezier(.45,.05,.3,1) infinite alternate; }
+.rb-gauge { position: absolute; right: 2.5%; bottom: 4%; width: clamp(150px, 20vw, 260px); }
+
+/* ───────── ADMIN · Menara Kendali ───────── */
+.rb-admin-glow {
+  background:
+    radial-gradient(ellipse 60% 60% at 100% 100%, color-mix(in srgb, var(--leaf) 24%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 0% 0%, color-mix(in srgb, var(--info) 12%, transparent), transparent 70%);
+}
+.rb-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--leaf) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--leaf) 12%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 90%, #000, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 70% 90%, #000, transparent 75%);
+}
+.rb-radar { position: absolute; right: -14vmin; bottom: -22vmin; width: min(112vmin, 980px); aspect-ratio: 1; }
+.rb-radar-sweep {
+  position: absolute; inset: 3%; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 262deg, color-mix(in srgb, var(--leaf) 40%, transparent) 360deg);
+  animation: rb-spin-slow 10s linear infinite;
+}
+.rb-blip { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--c, var(--leaf)); opacity: .25; animation: rb-blip 10s linear infinite; animation-delay: calc(var(--a) * 10s / 360 - 10s); }
+.rb-blip::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--c, var(--leaf)); opacity: 0; animation: rb-blip-ring 10s linear infinite; animation-delay: inherit; }
+.rb-ledger {
+  position: absolute; top: 0; right: 3%; width: 230px; height: 100%; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 70%, transparent);
+  font: 600 12px/2.1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); opacity: .17;
+}
+.rb-ledger-track { animation: rb-ledger 55s linear infinite; }
+.rb-ledger-track p { margin: 0; white-space: nowrap; display: flex; justify-content: space-between; gap: 10px; }
+.rb-stamp { position: absolute; left: var(--x); top: var(--y); width: 92px; color: var(--leaf); opacity: 0; transform: rotate(-14deg); animation: rb-stamp 11s ease-out var(--delay) infinite; }
+
+/* ───────── keyframes ───────── */
+@keyframes rb-spin-slow { to { transform: rotate(360deg); } }
+@keyframes rb-breathe { 0%,100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes rb-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: .75; }
+  85% { opacity: .65; }
+  100% { transform: translate3d(var(--dx, 30px), calc(-100vh - 140px), 0); opacity: 0; }
+}
+@keyframes rb-flip { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(.25); } }
+@keyframes rb-fall {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: .5; }
+  90% { opacity: .4; }
+  100% { transform: translate3d(var(--dx, -60px), calc(100vh + 80px), 0); opacity: 0; }
+}
+@keyframes rb-tumble { 0%,100% { transform: rotate(-30deg) translateX(-14px); } 50% { transform: rotate(40deg) translateX(14px); } }
+@keyframes rb-grow { from { transform: scaleY(.55); } to { transform: scaleY(1); } }
+@keyframes rb-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+@keyframes rb-drift { to { transform: translate(-120px, -120px); } }
+@keyframes rb-lane { to { stroke-dashoffset: 68; } }
+@keyframes rb-ping { 0% { transform: scale(.3); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes rb-hop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes rb-streak { from { transform: translate3d(-40vw, 0, 0); opacity: 0; } 12% { opacity: .55; } 88% { opacity: .45; } to { transform: translate3d(130vw, 0, 0); opacity: 0; } }
+@keyframes rb-needle { from { transform: rotate(-58deg); } to { transform: rotate(52deg); } }
+
+@keyframes rb-blip { 0% { opacity: 1; transform: scale(1.7); } 35% { opacity: .5; transform: scale(1); } 100% { opacity: .22; transform: scale(1); } }
+@keyframes rb-blip-ring { 0% { opacity: .9; transform: scale(.6); } 22% { opacity: 0; transform: scale(2.6); } 100% { opacity: 0; } }
+@keyframes rb-ledger { to { transform: translateY(-50%); } }
+@keyframes rb-stamp {
+  0% { opacity: 0; transform: rotate(-14deg) scale(1.9); }
+  4% { opacity: .55; transform: rotate(-14deg) scale(1); }
+  24% { opacity: .5; transform: rotate(-14deg) scale(1); }
+  34%,100% { opacity: 0; transform: rotate(-14deg) scale(1); }
+}
