@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import * as helmetModule from 'helmet';
+import { rateLimit } from 'express-rate-limit';
 import { CORS_ORIGIN } from './config/env.js';
 import { errorHandler, notFound } from './middlewares/error.js';
 import adminInventoriRoutes from './routes/admin-inventori.routes.js';
@@ -15,6 +15,7 @@ import petugasRoutes from './routes/petugas.routes.js';
 import publicRoutes from './routes/public.routes.js';
 import wargaRoutes from './routes/warga.routes.js';
 
+const helmet = helmetModule.default as unknown as () => express.RequestHandler;
 const app = express();
 app.set('trust proxy', 1);
 
